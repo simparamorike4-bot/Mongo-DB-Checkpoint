@@ -1,12 +1,9 @@
-// Import mongoose and dotenv
 const mongoose = require("mongoose");
 require("dotenv").config();
 
-// Import Person model
 const Person = require("./models/person");
 
 
-// Connect to MongoDB Atlas
 mongoose.connect(
   process.env.MONGO_URI,
   {
@@ -22,7 +19,6 @@ mongoose.connect(
 });
 
 
-// Create and Save One Person
 const createPerson = () => {
 
   let person = new Person({
@@ -43,7 +39,6 @@ const createPerson = () => {
 };
 
 
-// Create Many People
 const createManyPeople = () => {
 
   const arrayOfPeople = [
@@ -77,7 +72,6 @@ const createManyPeople = () => {
 
 
 
-// Find people by name
 const findPeopleByName = (personName) => {
 
   Person.find(
@@ -95,7 +89,6 @@ const findPeopleByName = (personName) => {
 
 
 
-// Find one person who likes a food
 const findOneByFood = (food) => {
 
   Person.findOne(
@@ -113,7 +106,6 @@ const findOneByFood = (food) => {
 
 
 
-// Find person by ID
 const findById = (personId) => {
 
   Person.findById(
@@ -131,7 +123,6 @@ const findById = (personId) => {
 
 
 
-// Update favoriteFoods using save()
 const addFood = (personId) => {
 
   Person.findById(personId, function(err, person){
@@ -160,7 +151,6 @@ const addFood = (personId) => {
 
 
 
-// Update age using findOneAndUpdate()
 const updateAge = (personName) => {
 
   Person.findOneAndUpdate(
@@ -183,7 +173,6 @@ const updateAge = (personName) => {
 
 
 
-// Delete one person
 const deletePerson = (personId) => {
 
   Person.findByIdAndRemove(
@@ -204,7 +193,6 @@ const deletePerson = (personId) => {
 
 
 
-// Delete many people named Mary
 const deleteManyPeople = () => {
 
   Person.remove(
@@ -225,7 +213,6 @@ const deleteManyPeople = () => {
 
 
 
-// Search, sort, limit and select
 const queryChain = () => {
 
   Person.find({favoriteFoods:"burritos"})
@@ -247,7 +234,6 @@ const queryChain = () => {
 
 
 
-// Export functions if needed for testing
 module.exports = {
   createPerson,
   createManyPeople,
